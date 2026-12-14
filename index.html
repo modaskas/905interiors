@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en-CA" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>905 Auto Interiors | Starlight Headliners & Ambient Lighting in Brantford</title>
+  <meta name="description" content="Bespoke starlight headliners, acrylic ambient lighting, suede/Alcantara blackouts and custom interior mods. Based in Brantford, serving Hamilton, the 519 and the 905/GTA." />
+  <meta name="theme-color" content="#09090b" />
+
+  <!-- Open Graph (relative image path keeps this domain-agnostic) -->
+  <meta property="og:title" content="905 Auto Interiors — Transform Your Cabin" />
+  <meta property="og:description" content="Starlight headliners, ambient lighting & blackout interiors. Brantford • Serving 519 & 905." />
+  <meta property="og:image" content="assets/img/after.jpg" />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon: inline SVG star, no file needed -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2309090b'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%23c4b5fd'>✦</text></svg>" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN (no build step). For a production build later you can swap to the Tailwind CLI. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090b',
+            glow: { violet: '#8b5cf6', cyan: '#22d3ee' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Sora', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================
+       GLOBAL / THEME
+       ========================================================== */
+    :root { --violet: 139 92 246; --cyan: 34 211 238; }
+    html, body { background: #09090b; }
+    body { color: #e4e4e7; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    @supports (overflow: clip) { body { overflow-x: clip; } }
+    ::selection { background: rgb(var(--violet) / .45); color: #fff; }
+
+    /* Silver gradient headline text */
+    .text-silver {
+      background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 45%, #a1a1aa 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .text-led {
+      background: linear-gradient(90deg, #c4b5fd, #67e8f9);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    /* Glassmorphism card */
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* LED hover glow for cards */
+    .glow-card { position: relative; transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
+    .glow-card::before {
+      content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+      background: linear-gradient(135deg, rgb(var(--violet) / .0), rgb(var(--violet) / .0));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; transition: background .35s ease;
+    }
+    .glow-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px -20px rgb(var(--violet) / .45), 0 0 40px -10px rgb(var(--cyan) / .25); }
+    .glow-card:hover::before { background: linear-gradient(135deg, rgb(var(--violet) / .9), rgb(var(--cyan) / .9)); }
+
+    /* Ambient background blobs */
+    .ambient { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: .35; pointer-events: none; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; } .reveal-delay-2 { transition-delay: .2s; } .reveal-delay-3 { transition-delay: .3s; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Primary LED button */
+    .btn-led {
+      background: linear-gradient(90deg, #7c3aed, #0891b2);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 10px 40px -10px rgb(var(--violet) / .8);
+      transition: box-shadow .3s ease, transform .2s ease, filter .3s ease;
+    }
+    .btn-led:hover { filter: brightness(1.12); box-shadow: 0 0 0 1px rgba(255,255,255,.15) inset, 0 14px 50px -8px rgb(var(--cyan) / .7); transform: translateY(-1px); }
+
+    /* Calculator toggle pills (hidden radio/checkbox + styled label) */
+    .opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .opt label { cursor: pointer; transition: all .25s ease; }
+    .opt input:checked + label {
+      border-color: rgb(var(--violet) / .8);
+      background: linear-gradient(135deg, rgb(var(--violet) / .18), rgb(var(--cyan) / .10));
+      box-shadow: 0 0 30px -8px rgb(var(--violet) / .6);
+    }
+    .opt input:focus-visible + label { outline: 2px solid #67e8f9; outline-offset: 2px; }
+    .opt input:checked + label .check { background: linear-gradient(135deg,#8b5cf6,#22d3ee); border-color: transparent; }
+    .opt input:checked + label .check svg { opacity: 1; }
+
+    /* Before / After slider */
+    .ba { --pos: 50%; }
+    .ba .after-wrap { clip-path: inset(0 0 0 var(--pos)); }
+    .ba .handle { left: var(--pos); }
+    .ba input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; }
+    .ba input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 48px; height: 100vh; cursor: ew-resize; }
+    .ba input[type=range]::-moz-range-thumb { width: 48px; height: 1000px; cursor: ew-resize; border: 0; background: transparent; }
+
+    /* FAQ accordion */
+    .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+    .faq-item.open .faq-body { grid-template-rows: 1fr; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform .3s ease; }
+
+    /* Gallery filter transition */
+    .g-item { transition: opacity .35s ease, transform .35s ease; }
+    .g-item.hide { opacity: 0; transform: scale(.96); pointer-events: none; position: absolute; visibility: hidden; }
+
+    /* Form fields */
+    .field {
+      width: 100%; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.1); border-radius: .75rem;
+      padding: .8rem 1rem; color: #fafafa; transition: border-color .25s, box-shadow .25s;
+    }
+    .field::placeholder { color: #71717a; }
+    .field:focus { outline: none; border-color: rgb(var(--violet) / .8); box-shadow: 0 0 0 4px rgb(var(--violet) / .15); }
+    select.field option { background: #18181b; }
+
+    /* Nav state when scrolled */
+    #nav.scrolled { background: rgba(9,9,11,.72); border-color: rgba(255,255,255,.07); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); }
+
+    /* Price number tick */
+    .tick { animation: tick .4s ease; }
+    @keyframes tick { 0% { transform: translateY(6px); opacity: .3; } 100% { transform: none; opacity: 1; } }
+  </style>
+</head>
+
+<body class="font-sans">
+
+<!-- =====================================================================
+     QUICK SETTINGS — edit these 3 things and you're live:
+     1) PHONE / SMS number: search this file for "5195550123" and replace it.
+     2) INSTAGRAM handle: search for "905autointeriors" and replace it.
+     3) FORM KEY: search for "YOUR_ACCESS_KEY_HERE" (see the quote form section).
+     ===================================================================== -->
+
+<!-- =====================================================================
+     NAVIGATION (sticky, blurs on scroll, mobile hamburger)
+     ===================================================================== -->
+<header id="nav" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-all duration-300">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main">
+    <a href="#top" class="group flex items-center gap-3">
+      <span class="grid h-10 w-10 place-items-center rounded-xl glass text-lg text-violet-300 shadow-[0_0_25px_-5px_rgba(139,92,246,.7)]">✦</span>
+      <span class="leading-tight">
+        <span class="block font-display text-[15px] font-bold tracking-wide text-white">905 AUTO INTERIORS</span>
+        <span class="block text-[11px] tracking-wider text-zinc-400">Brantford • Serving 519 &amp; 905</span>
+      </span>
+    </a>
+
+    <ul class="hidden items-center gap-8 text-sm text-zinc-300 lg:flex">
+      <li><a href="#packages" class="transition hover:text-white">Packages</a></li>
+      <li><a href="#services" class="transition hover:text-white">Services</a></li>
+      <li><a href="#why" class="transition hover:text-white">Why Us</a></li>
+      <li><a href="#portfolio" class="transition hover:text-white">Portfolio</a></li>
+      <li><a href="#faq" class="transition hover:text-white">FAQ</a></li>
+    </ul>
+
+    <div class="hidden items-center gap-3 lg:flex">
+      <a href="sms:+15195550123" class="rounded-full px-4 py-2 text-sm text-zinc-300 transition hover:text-white">Text Us</a>
+      <a href="#quote" class="btn-led rounded-full px-5 py-2.5 text-sm font-semibold text-white">Get a Quote</a>
+    </div>
+
+    <button id="menuBtn" class="grid h-11 w-11 place-items-center rounded-xl glass lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg id="menuIcon" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden border-t border-white/5 bg-obsidian/95 backdrop-blur-xl lg:hidden">
+    <ul class="space-y-1 px-5 py-5 text-base">
+      <li><a href="#packages" class="block rounded-lg px-3 py-3 hover:bg-white/5">Packages</a></li>
+      <li><a href="#services" class="block rounded-lg px-3 py-3 hover:bg-white/5">Services</a></li>
+      <li><a href="#why" class="block rounded-lg px-3 py-3 hover:bg-white/5">Why Us</a></li>
+      <li><a href="#portfolio" class="block rounded-lg px-3 py-3 hover:bg-white/5">Portfolio</a></li>
+      <li><a href="#faq" class="block rounded-lg px-3 py-3 hover:bg-white/5">FAQ</a></li>
+      <li class="grid grid-cols-2 gap-3 pt-3">
+        <a href="sms:+15195550123" class="glass rounded-xl px-4 py-3 text-center text-sm font-medium">Text Us</a>
+        <a href="#quote" class="btn-led rounded-xl px-4 py-3 text-center text-sm font-semibold text-white">Get a Quote</a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- =====================================================================
+     HERO — Canvas starlight headliner
+     ===================================================================== -->
+<section class="relative flex min-h-[100svh] items-center overflow-hidden" aria-label="Intro">
+  <canvas id="starfield" class="absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+  <!-- Soft LED vignette over the stars -->
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,.18),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(34,211,238,.10),transparent_50%)]"></div>
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-obsidian"></div>
+
+  <div class="relative z-10 mx-auto w-full max-w-7xl px-5 pb-20 pt-32 lg:px-8">
+    <div class="max-w-3xl">
+      <p class="reveal mb-6 inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-medium tracking-wider text-zinc-300">
+        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-300 shadow-[0_0_10px_#67e8f9]"></span>
+        BASED IN BRANTFORD • SERVING 519 &amp; 905
+      </p>
+      <h1 class="reveal reveal-delay-1 font-display text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl">
+        <span class="text-silver">Transform</span><br class="hidden sm:block" />
+        <span class="text-silver">Your </span><span class="text-led">Cabin.</span>
+      </h1>
+      <p class="reveal reveal-delay-2 mt-7 max-w-2xl text-lg leading-relaxed text-zinc-300 sm:text-xl">
+        Bespoke <strong class="font-semibold text-white">Starlight Headliners</strong>, <strong class="font-semibold text-white">Acrylic Ambient Lighting</strong>,
+        <strong class="font-semibold text-white">Suede &amp; Alcantara Blackouts</strong> and custom interior mods, installed to an OEM+ standard in
+        Brantford, Hamilton &amp; the GTA.
+      </p>
+      <div class="reveal reveal-delay-3 mt-10 flex flex-col gap-4 sm:flex-row">
+        <a href="#quote" class="btn-led inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-semibold text-white">
+          Get a Custom Quote
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a href="#packages" class="glass inline-flex items-center justify-center rounded-full px-8 py-4 text-base font-medium text-white transition hover:bg-white/10">
+          View Packages
+        </a>
+      </div>
+      <dl class="reveal mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-white/10 pt-8">
+        <div><dt class="text-xs uppercase tracking-wider text-zinc-500">Turnaround</dt><dd class="mt-1 whitespace-nowrap font-display text-xl font-bold text-white sm:text-2xl">1–2 days</dd></div>
+        <div><dt class="text-xs uppercase tracking-wider text-zinc-500">Starting at</dt><dd class="mt-1 whitespace-nowrap font-display text-xl font-bold text-white sm:text-2xl">$549</dd></div>
+        <div><dt class="text-xs uppercase tracking-wider text-zinc-500">Install</dt><dd class="mt-1 whitespace-nowrap font-display text-xl font-bold text-white sm:text-2xl">OEM+</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <a href="#packages" class="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-zinc-500 transition hover:text-white" aria-label="Scroll to packages">
+    <svg class="h-6 w-6 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+  </a>
+</section>
+
+<!-- =====================================================================
+     PACKAGES + BUILD CALCULATOR
+     ===================================================================== -->
+<section id="packages" class="relative scroll-mt-20 overflow-hidden py-24 sm:py-32">
+  <div class="ambient left-[-10%] top-20 h-96 w-96 bg-violet-600"></div>
+  <div class="ambient right-[-10%] bottom-10 h-96 w-96 bg-cyan-500"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-[.2em] text-cyan-300">Starlight Packages</p>
+      <h2 class="mt-3 font-display text-4xl font-bold text-silver sm:text-5xl">Transparent pricing. No surprises.</h2>
+      <p class="mt-4 text-zinc-400">All prices in CAD. Final quote depends on your vehicle, sunroof and options. Hand-placed fibre optics, every time.</p>
+    </div>
+
+    <!-- Package cards (data-tier is used by the calculator) -->
+    <div class="mt-16 grid gap-6 lg:grid-cols-3">
+      <!-- Essential Sky -->
+      <article class="reveal glow-card glass flex flex-col rounded-3xl p-8">
+        <h3 class="font-display text-xl font-semibold text-white">Essential Sky</h3>
+        <p class="mt-1 text-sm text-zinc-400">300–400 stars</p>
+        <p class="mt-6"><span class="text-sm text-zinc-400">Starting at</span><br /><span class="font-display text-5xl font-bold text-white">$549</span> <span class="text-zinc-400">CAD</span></p>
+        <ul class="mt-8 flex-1 space-y-3 text-sm text-zinc-300">
+          <li class="flex gap-3"><span class="text-cyan-300">✦</span>Mixed 0.75 / 1.0 mm fibre sizes</li>
+          <li class="flex gap-3"><span class="text-cyan-300">✦</span>RGBW light engine + app control</li>
+          <li class="flex gap-3"><span class="text-cyan-300">✦</span>Twinkle &amp; colour modes</li>
+          <li class="flex gap-3"><span class="text-cyan-300">✦</span>Fuse-tap wiring, airbag-safe routing</li>
+        </ul>
+        <button data-pick-tier="549" class="mt-8 rounded-full glass px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">Build with Essential Sky</button>
+      </article>
+
+      <!-- Signature Galaxy (Most Popular) -->
+      <article class="reveal reveal-delay-1 glow-card relative flex flex-col rounded-3xl border border-violet-400/40 bg-gradient-to-b from-violet-500/15 via-white/[.03] to-cyan-500/10 p-8 shadow-[0_30px_80px_-30px_rgba(139,92,246,.6)] backdrop-blur-xl lg:-translate-y-4">
+        <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 px-4 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_25px_rgba(139,92,246,.7)]">Most Popular</span>
+        <h3 class="font-display text-xl font-semibold text-white">Signature Galaxy</h3>
+        <p class="mt-1 text-sm text-zinc-400">550–650 stars</p>
+        <p class="mt-6"><span class="text-sm text-zinc-400">Starting at</span><br /><span class="font-display text-5xl font-bold text-white">$799</span> <span class="text-zinc-400">CAD</span></p>
+        <ul class="mt-8 flex-1 space-y-3 text-sm text-zinc-300">
+          <li class="flex gap-3"><span class="text-violet-300">✦</span>Everything in Essential Sky</li>
+          <li class="flex gap-3"><span class="text-violet-300">✦</span>Denser, layered star field</li>
+          <li class="flex gap-3"><span class="text-violet-300">✦</span>Custom constellation option</li>
+          <li class="flex gap-3"><span class="text-violet-300">✦</span>Music-sync mode</li>
+        </ul>
+        <button data-pick-tier="799" class="btn-led mt-8 rounded-full px-6 py-3 text-sm font-semibold text-white">Build with Signature Galaxy</button>
+      </article>
+
+      <!-- Full Showroom -->
+      <article class="reveal reveal-delay-2 glow-card glass flex flex-col rounded-3xl p-8">
+        <h3 class="font-display text-xl font-semibold text-white">Full Showroom</h3>
+        <p class="mt-1 text-sm text-zinc-400">800–1,000+ stars</p>
+        <p class="mt-6"><span class="text-sm text-zinc-400">Starting at</span><br /><span class="font-display text-5xl font-bold text-white">$1,149</span> <span class="text-zinc-400">CAD</span></p>
+        <ul class="mt-8 flex-1 space-y-3 text-sm text-zinc-300">
+          <li class="flex gap-3"><span class="text-cyan-300">✦</span>Everything in Signature Galaxy</li>
+          <li class="flex gap-3"><span class="text-cyan-300">✦</span>Maximum density, 3 fibre sizes</li>
+          <li class="flex gap-3"><span class="text-cyan-300">✦</span>Dual light engines for even glow</li>
+          <li class="flex gap-3"><span class="text-cyan-300">✦</span>Priority booking</li>
+        </ul>
+        <button data-pick-tier="1149" class="mt-8 rounded-full glass px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">Build with Full Showroom</button>
+      </article>
+    </div>
+
+    <!-- ---------------- Interactive Build Calculator ---------------- -->
+    <div id="calculator" class="reveal mt-20 scroll-mt-24 overflow-hidden rounded-3xl glass">
+      <div class="grid lg:grid-cols-5">
+        <form id="calcForm" class="space-y-9 p-6 sm:p-10 lg:col-span-3" onsubmit="return false">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[.2em] text-violet-300">Build Calculator</p>
+            <h3 class="mt-2 font-display text-3xl font-bold text-white">Design your sky.</h3>
+          </div>
+
+          <!-- Vehicle type -->
+          <fieldset>
+            <legend class="mb-3 text-sm font-medium text-zinc-300">1. Vehicle type</legend>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="opt relative"><input type="radio" name="vehicle" id="v-car" value="Coupe / Sedan" data-add="0" checked><label for="v-car" class="block rounded-2xl border border-white/10 p-4"><span class="block font-semibold text-white">Coupe / Sedan</span><span class="text-xs text-zinc-400">Base pricing</span></label></div>
+              <div class="opt relative"><input type="radio" name="vehicle" id="v-suv" value="SUV / Truck" data-add="150"><label for="v-suv" class="block rounded-2xl border border-white/10 p-4"><span class="block font-semibold text-white">SUV / Truck</span><span class="text-xs text-zinc-400">+$150 larger headliner</span></label></div>
+            </div>
+          </fieldset>
+
+          <!-- Star tier -->
+          <fieldset>
+            <legend class="mb-3 text-sm font-medium text-zinc-300">2. Star tier</legend>
+            <div class="grid gap-3 sm:grid-cols-3">
+              <div class="opt relative"><input type="radio" name="tier" id="t-549" value="Essential Sky (300–400 stars)" data-base="549"><label for="t-549" class="block h-full rounded-2xl border border-white/10 p-4"><span class="block font-semibold text-white">Essential Sky</span><span class="text-xs text-zinc-400">300–400 · $549</span></label></div>
+              <div class="opt relative"><input type="radio" name="tier" id="t-799" value="Signature Galaxy (550–650 stars)" data-base="799" checked><label for="t-799" class="block h-full rounded-2xl border border-white/10 p-4"><span class="block font-semibold text-white">Signature Galaxy</span><span class="text-xs text-zinc-400">550–650 · $799</span></label></div>
+              <div class="opt relative"><input type="radio" name="tier" id="t-1149" value="Full Showroom (800–1,000+ stars)" data-base="1149"><label for="t-1149" class="block h-full rounded-2xl border border-white/10 p-4"><span class="block font-semibold text-white">Full Showroom</span><span class="text-xs text-zinc-400">800–1,000+ · $1,149</span></label></div>
+            </div>
+          </fieldset>
+
+          <!-- Add-ons -->
+          <fieldset>
+            <legend class="mb-3 text-sm font-medium text-zinc-300">3. Add-ons</legend>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <!-- To add a new add-on, copy one block and set value + data-price -->
+              <div class="opt relative"><input type="checkbox" name="addon" id="a-shoot" value="Shooting Stars" data-price="199"><label for="a-shoot" class="flex items-center gap-3 rounded-2xl border border-white/10 p-4"><span class="check grid h-5 w-5 flex-none place-items-center rounded-md border border-white/25"><svg class="h-3 w-3 opacity-0" fill="none" stroke="#fff" stroke-width="3.5" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span class="flex-1 text-sm text-white">Shooting Stars</span><span class="text-sm text-zinc-400">+$199</span></label></div>
+              <div class="opt relative"><input type="checkbox" name="addon" id="a-sun" value="Sunroof Routing" data-price="125"><label for="a-sun" class="flex items-center gap-3 rounded-2xl border border-white/10 p-4"><span class="check grid h-5 w-5 flex-none place-items-center rounded-md border border-white/25"><svg class="h-3 w-3 opacity-0" fill="none" stroke="#fff" stroke-width="3.5" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span class="flex-1 text-sm text-white">Sunroof Routing</span><span class="text-sm text-zinc-400">+$125</span></label></div>
+              <div class="opt relative"><input type="checkbox" name="addon" id="a-amb" value="Acrylic Ambient Lighting Bundle" data-price="150"><label for="a-amb" class="flex items-center gap-3 rounded-2xl border border-white/10 p-4"><span class="check grid h-5 w-5 flex-none place-items-center rounded-md border border-white/25"><svg class="h-3 w-3 opacity-0" fill="none" stroke="#fff" stroke-width="3.5" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span class="flex-1 text-sm text-white">Acrylic Ambient Bundle</span><span class="text-sm text-zinc-400">+$150</span></label></div>
+              <div class="opt relative"><input type="checkbox" name="addon" id="a-blk" value="Headliner Blackout / Suede" data-price="200"><label for="a-blk" class="flex items-center gap-3 rounded-2xl border border-white/10 p-4"><span class="check grid h-5 w-5 flex-none place-items-center rounded-md border border-white/25"><svg class="h-3 w-3 opacity-0" fill="none" stroke="#fff" stroke-width="3.5" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span class="flex-1 text-sm text-white">Headliner Blackout / Suede</span><span class="text-sm text-zinc-400">+$200</span></label></div>
+            </div>
+          </fieldset>
+        </form>
+
+        <!-- Live estimate panel -->
+        <aside class="relative flex flex-col justify-between gap-8 border-t border-white/10 bg-gradient-to-br from-violet-600/20 via-transparent to-cyan-500/15 p-6 sm:p-10 lg:col-span-2 lg:border-l lg:border-t-0" aria-live="polite">
+          <div>
+            <p class="text-sm text-zinc-400">Estimated price</p>
+            <p id="estRange" class="mt-2 font-display text-4xl font-bold text-white sm:text-5xl">$799 – $899</p>
+            <p class="mt-1 text-sm text-zinc-400">CAD + HST · estimate only</p>
+            <ul id="estBreakdown" class="mt-8 space-y-2 border-t border-white/10 pt-6 text-sm text-zinc-300"></ul>
+          </div>
+          <div>
+            <button id="sendToQuote" type="button" class="btn-led w-full rounded-full px-6 py-4 font-semibold text-white">Use This Build in My Quote →</button>
+            <p class="mt-3 text-center text-xs text-zinc-500">Range accounts for vehicle-specific trim, pillars and fitment.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     SERVICES GRID
+     ===================================================================== -->
+<section id="services" class="relative scroll-mt-20 py-24 sm:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="reveal max-w-2xl">
+      <p class="text-sm font-semibold uppercase tracking-[.2em] text-cyan-300">Interior Mods</p>
+      <h2 class="mt-3 font-display text-4xl font-bold text-silver sm:text-5xl">The full cabin lineup.</h2>
+      <p class="mt-4 text-zinc-400">From the roof down to the footwells, every mod is built to look like it left the factory that way.</p>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <article class="reveal glow-card glass rounded-3xl p-8">
+        <div class="grid h-12 w-12 place-items-center rounded-2xl bg-violet-500/15 text-2xl text-violet-300 shadow-[0_0_30px_-5px_rgba(139,92,246,.7)]">✦</div>
+        <h3 class="mt-6 font-display text-xl font-semibold text-white">Starlight Headliners</h3>
+        <p class="mt-3 text-sm leading-relaxed text-zinc-400">Hand-placed fibre optic stars with twinkle, colour and shooting-star effects. Controlled from your phone.</p>
+      </article>
+      <article class="reveal reveal-delay-1 glow-card glass rounded-3xl p-8">
+        <div class="grid h-12 w-12 place-items-center rounded-2xl bg-cyan-500/15 text-cyan-300 shadow-[0_0_30px_-5px_rgba(34,211,238,.7)]"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3 14c4-3 14-3 18 0M5 18c3-2 11-2 14 0"/></svg></div>
+        <h3 class="mt-6 font-display text-xl font-semibold text-white">RGBW Acrylic Ambient Lighting</h3>
+        <p class="mt-3 text-sm leading-relaxed text-zinc-400">Edge-lit acrylic panels and light lines in the dash and doors. Millions of colours, true white, synced to your mood.</p>
+      </article>
+      <article class="reveal reveal-delay-2 glow-card glass rounded-3xl p-8">
+        <div class="grid h-12 w-12 place-items-center rounded-2xl bg-zinc-500/20 text-zinc-200 shadow-[0_0_30px_-5px_rgba(255,255,255,.35)]"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 10h16"/></svg></div>
+        <h3 class="mt-6 font-display text-xl font-semibold text-white">Headliner &amp; Pillar Blackouts</h3>
+        <p class="mt-3 text-sm leading-relaxed text-zinc-400">Suede and Alcantara wraps or OEM-grade dye for that dark, premium "performance trim" look.</p>
+      </article>
+      <article class="reveal glow-card glass rounded-3xl p-8">
+        <div class="grid h-12 w-12 place-items-center rounded-2xl bg-violet-500/15 text-violet-300 shadow-[0_0_30px_-5px_rgba(139,92,246,.7)]"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 14h6v6h-6zM14 4h6v6h-6zM4 14h6v6H4z"/></svg></div>
+        <h3 class="mt-6 font-display text-xl font-semibold text-white">Carbon Fiber &amp; Trim Wraps</h3>
+        <p class="mt-3 text-sm leading-relaxed text-zinc-400">Replace chrome and piano black with carbon, brushed or satin finishes. Scratch-resistant and fully reversible.</p>
+      </article>
+      <article class="reveal reveal-delay-1 glow-card glass rounded-3xl p-8">
+        <div class="grid h-12 w-12 place-items-center rounded-2xl bg-cyan-500/15 text-cyan-300 shadow-[0_0_30px_-5px_rgba(34,211,238,.7)]"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 14.5V20M9.8 11 4.5 9M14.2 11l5.3-2"/></svg></div>
+        <h3 class="mt-6 font-display text-xl font-semibold text-white">Custom Steering Wheels &amp; Footwell Lighting</h3>
+        <p class="mt-3 text-sm leading-relaxed text-zinc-400">Re-wrapped or upgraded wheels with custom stitching, plus matched footwell glow that ties the cabin together.</p>
+      </article>
+      <!-- CTA tile -->
+      <a href="#quote" class="reveal reveal-delay-2 glow-card group flex flex-col justify-between rounded-3xl border border-violet-400/30 bg-gradient-to-br from-violet-600/25 to-cyan-500/15 p-8">
+        <p class="font-display text-2xl font-semibold text-white">Have something else in mind?</p>
+        <p class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan-200">Tell us your idea <span class="transition group-hover:translate-x-1">→</span></p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     WHY 905 AUTO INTERIORS — trust section
+     ===================================================================== -->
+<section id="why" class="relative scroll-mt-20 overflow-hidden py-24 sm:py-32">
+  <div class="ambient left-1/3 top-10 h-[28rem] w-[28rem] bg-violet-700"></div>
+  <div class="relative mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-2 lg:px-8">
+    <div class="reveal">
+      <p class="text-sm font-semibold uppercase tracking-[.2em] text-violet-300">Why 905 Auto Interiors</p>
+      <h2 class="mt-3 font-display text-4xl font-bold text-silver sm:text-5xl">OEM-level craft. Zero shortcuts.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-zinc-400">Many starlight installs are poked through from underneath with the headliner still in the car. We don't do that. Every job is done the slow, correct way, so it looks factory and stays safe.</p>
+      <a href="#quote" class="btn-led mt-10 inline-flex rounded-full px-7 py-3.5 font-semibold text-white">Book Your Install</a>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div class="reveal glass rounded-3xl p-7">
+        <p class="font-display text-3xl font-bold text-led">01</p>
+        <h3 class="mt-3 font-semibold text-white">Full bench headliner removal</h3>
+        <p class="mt-2 text-sm leading-relaxed text-zinc-400">The headliner comes out and every star is placed on a bench. Never poked from underneath.</p>
+      </div>
+      <div class="reveal reveal-delay-1 glass rounded-3xl p-7">
+        <p class="font-display text-3xl font-bold text-led">02</p>
+        <h3 class="mt-3 font-semibold text-white">Side-curtain airbag safe</h3>
+        <p class="mt-2 text-sm leading-relaxed text-zinc-400">Fibres and wiring are routed clear of curtain airbag deployment paths.</p>
+      </div>
+      <div class="reveal reveal-delay-2 glass rounded-3xl p-7">
+        <p class="font-display text-3xl font-bold text-led">03</p>
+        <h3 class="mt-3 font-semibold text-white">Dedicated fuse-tap wiring</h3>
+        <p class="mt-2 text-sm leading-relaxed text-zinc-400">Powered from a proper fuse tap. No spliced or cut factory harnesses.</p>
+      </div>
+      <div class="reveal reveal-delay-3 glass rounded-3xl p-7">
+        <p class="font-display text-3xl font-bold text-led">04</p>
+        <h3 class="mt-3 font-semibold text-white">1–2 day turnaround</h3>
+        <p class="mt-2 text-sm leading-relaxed text-zinc-400">Drop off in Brantford and drive away with a new cabin, usually by the next day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     PORTFOLIO — Before/After slider + filterable gallery
+
+     HOW TO SWAP IN YOUR OWN PHOTOS:
+     1. Put your photos in the  assets/img/  folder (JPG or WebP, ~1600px wide is ideal).
+     2. Before/After: replace  assets/img/before.jpg  and  assets/img/after.jpg
+        (take both from the SAME angle so the slider lines up).
+     3. Gallery: each tile below is one <figure>. Change its  src  and the caption.
+        Set  data-cat  to one of: starlight, ambient, blackout, trim
+        (this is what the filter buttons use). Copy a <figure> to add more.
+     ===================================================================== -->
+<section id="portfolio" class="relative scroll-mt-20 py-24 sm:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div class="max-w-2xl">
+        <p class="text-sm font-semibold uppercase tracking-[.2em] text-cyan-300">Portfolio</p>
+        <h2 class="mt-3 font-display text-4xl font-bold text-silver sm:text-5xl">Before. After. Wow.</h2>
+      </div>
+      <p class="max-w-sm text-zinc-400">Drag the slider to see a stock headliner become a starlight sky.</p>
+    </div>
+
+    <!-- Before / After slider -->
+    <div class="reveal ba relative mt-12 aspect-[16/10] overflow-hidden rounded-3xl border border-white/10 shadow-[0_40px_100px_-40px_rgba(139,92,246,.6)] select-none" id="baSlider">
+      <img src="assets/img/before.jpg" alt="Stock headliner before the install" class="absolute inset-0 h-full w-full object-cover" draggable="false" />
+      <div class="after-wrap absolute inset-0">
+        <img src="assets/img/after.jpg" alt="Starlight headliner after the install" class="absolute inset-0 h-full w-full object-cover" draggable="false" />
+      </div>
+      <span class="absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold tracking-wider text-white backdrop-blur">BEFORE</span>
+      <span class="absolute right-4 top-4 rounded-full bg-violet-600/80 px-3 py-1 text-xs font-semibold tracking-wider text-white backdrop-blur">AFTER</span>
+      <div class="handle pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_20px_rgba(139,92,246,.9)]">
+        <div class="absolute left-1/2 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-black/60 text-white backdrop-blur">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg>
+        </div>
+      </div>
+      <input type="range" min="0" max="100" value="50" aria-label="Before and after comparison" class="absolute inset-0 h-full w-full cursor-ew-resize opacity-0" id="baRange" />
+    </div>
+
+    <!-- Gallery filters -->
+    <div class="reveal mt-16 flex flex-wrap gap-2" role="tablist" aria-label="Filter gallery">
+      <button class="filter-btn rounded-full border border-white/10 px-5 py-2 text-sm text-zinc-300 transition" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn rounded-full border border-white/10 px-5 py-2 text-sm text-zinc-300 transition" data-filter="starlight" aria-pressed="false">Starlight</button>
+      <button class="filter-btn rounded-full border border-white/10 px-5 py-2 text-sm text-zinc-300 transition" data-filter="ambient" aria-pressed="false">Ambient</button>
+      <button class="filter-btn rounded-full border border-white/10 px-5 py-2 text-sm text-zinc-300 transition" data-filter="blackout" aria-pressed="false">Blackouts</button>
+      <button class="filter-btn rounded-full border border-white/10 px-5 py-2 text-sm text-zinc-300 transition" data-filter="trim" aria-pressed="false">Trim</button>
+    </div>
+
+    <!-- Gallery grid -->
+    <div id="gallery" class="relative mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <figure class="g-item group relative overflow-hidden rounded-2xl border border-white/10" data-cat="starlight">
+        <img src="assets/img/starlight-1.jpg" alt="Starlight headliner install" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-5"><p class="font-semibold text-white">Signature Galaxy</p><p class="text-xs text-zinc-300">Vehicle model • 600 stars</p></figcaption>
+      </figure>
+      <figure class="g-item group relative overflow-hidden rounded-2xl border border-white/10" data-cat="ambient">
+        <img src="assets/img/ambient-1.jpg" alt="Acrylic ambient lighting install" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-5"><p class="font-semibold text-white">Acrylic Ambient Lighting</p><p class="text-xs text-zinc-300">Vehicle model • Dash + doors</p></figcaption>
+      </figure>
+      <figure class="g-item group relative overflow-hidden rounded-2xl border border-white/10" data-cat="starlight">
+        <img src="assets/img/starlight-2.jpg" alt="Starlight headliner with shooting stars" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-5"><p class="font-semibold text-white">Full Showroom + Shooting Stars</p><p class="text-xs text-zinc-300">Vehicle model • 1,000 stars</p></figcaption>
+      </figure>
+      <figure class="g-item group relative overflow-hidden rounded-2xl border border-white/10" data-cat="blackout">
+        <img src="assets/img/blackout-1.jpg" alt="Suede headliner blackout" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-5"><p class="font-semibold text-white">Suede Headliner Blackout</p><p class="text-xs text-zinc-300">Vehicle model • Pillars + roof</p></figcaption>
+      </figure>
+      <figure class="g-item group relative overflow-hidden rounded-2xl border border-white/10" data-cat="ambient">
+        <img src="assets/img/ambient-2.jpg" alt="RGBW footwell lighting" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-5"><p class="font-semibold text-white">RGBW Footwell Lighting</p><p class="text-xs text-zinc-300">Vehicle model</p></figcaption>
+      </figure>
+      <figure class="g-item group relative overflow-hidden rounded-2xl border border-white/10" data-cat="trim">
+        <img src="assets/img/trim-1.jpg" alt="Carbon fiber trim wrap" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-5"><p class="font-semibold text-white">Carbon Fiber Trim Wrap</p><p class="text-xs text-zinc-300">Vehicle model • Interior trim</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     QUOTE / BOOKING FORM
+     ===================================================================== -->
+<section id="quote" class="relative scroll-mt-20 overflow-hidden py-24 sm:py-32">
+  <div class="ambient right-0 top-0 h-[26rem] w-[26rem] bg-cyan-600"></div>
+  <div class="ambient left-0 bottom-0 h-[26rem] w-[26rem] bg-violet-700"></div>
+
+  <div class="relative mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-5 lg:px-8">
+    <!-- Left: instant contact -->
+    <div class="reveal lg:col-span-2">
+      <p class="text-sm font-semibold uppercase tracking-[.2em] text-cyan-300">Get a Quote</p>
+      <h2 class="mt-3 font-display text-4xl font-bold text-silver sm:text-5xl">Let's build your cabin.</h2>
+      <p class="mt-5 text-zinc-400">Send the form and we'll reply within a few hours with a firm price and open install dates. Want it faster? Text or DM a photo of your headliner.</p>
+
+      <div class="mt-10 space-y-4">
+        <!-- REPLACE 5195550123 with your real number (keep the +1). -->
+        <a href="sms:+15195550123?&body=Hi%20905%20Auto%20Interiors!%20I'd%20like%20a%20quote%20for%20my%20" class="glow-card glass flex items-center gap-4 rounded-2xl p-5">
+          <span class="grid h-12 w-12 flex-none place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 text-white"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5M21 12c0 4.4-4 8-9 8a10 10 0 0 1-4-.8L3 20l1.3-3.9A7.6 7.6 0 0 1 3 12c0-4.4 4-8 9-8s9 3.6 9 8Z"/></svg></span>
+          <span><span class="block font-semibold text-white">Text for an Instant Quote</span><span class="text-sm text-zinc-400">(519) 555-0123</span></span>
+        </a>
+        <!-- REPLACE 905autointeriors with your Instagram handle. -->
+        <a href="https://ig.me/m/905autointeriors" target="_blank" rel="noopener" class="glow-card glass flex items-center gap-4 rounded-2xl p-5">
+          <span class="grid h-12 w-12 flex-none place-items-center rounded-xl bg-gradient-to-br from-fuchsia-500 via-violet-500 to-amber-400 text-white"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+          <span><span class="block font-semibold text-white">DM on Instagram</span><span class="text-sm text-zinc-400">@905autointeriors</span></span>
+        </a>
+        <a href="tel:+15195550123" class="glow-card glass flex items-center gap-4 rounded-2xl p-5">
+          <span class="grid h-12 w-12 flex-none place-items-center rounded-xl bg-white/10 text-white"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span>
+          <span><span class="block font-semibold text-white">Call the shop</span><span class="text-sm text-zinc-400">Brantford, ON · by appointment</span></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: form -->
+    <div class="reveal reveal-delay-1 lg:col-span-3">
+      <!--
+        ================== FORM SETUP (zero backend) ==================
+        OPTION A — Web3Forms (default, free, no account dashboard needed):
+          1. Go to https://web3forms.com, enter the email you want leads sent to.
+          2. They email you an Access Key.
+          3. Paste it into the hidden "access_key" input below, replacing YOUR_ACCESS_KEY_HERE.
+
+        OPTION B — Formspree:
+          1. Create a free form at https://formspree.io and copy its endpoint
+             (looks like https://formspree.io/f/abcdwxyz).
+          2. Replace the form's action="..." below with that endpoint.
+          3. Delete the hidden access_key input (Formspree doesn't need it).
+        The JavaScript at the bottom submits to whatever URL is in action="".
+        ================================================================
+      -->
+      <form id="quoteForm" action="https://api.web3forms.com/submit" method="POST" class="glass space-y-5 rounded-3xl p-6 sm:p-10" novalidate>
+        <!-- ▼▼▼ PASTE YOUR WEB3FORMS ACCESS KEY HERE ▼▼▼ -->
+        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+        <!-- ▲▲▲ ------------------------------------- ▲▲▲ -->
+        <input type="hidden" name="subject" value="New quote request — 905 Auto Interiors" />
+        <input type="hidden" name="from_name" value="905 Auto Interiors Website" />
+        <!-- Spam honeypot: real people never see or fill this -->
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div><label for="f-name" class="mb-2 block text-sm text-zinc-300">Name *</label><input id="f-name" name="name" required autocomplete="name" class="field" placeholder="Your name" /></div>
+          <div><label for="f-phone" class="mb-2 block text-sm text-zinc-300">Phone *</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" class="field" placeholder="(519) 000-0000" /></div>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div><label for="f-email" class="mb-2 block text-sm text-zinc-300">Email *</label><input id="f-email" name="email" type="email" required autocomplete="email" class="field" placeholder="you@email.com" /></div>
+          <div><label for="f-vehicle" class="mb-2 block text-sm text-zinc-300">Year / Make / Model *</label><input id="f-vehicle" name="vehicle" required class="field" placeholder="e.g. 2022 Honda Civic" /></div>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="f-package" class="mb-2 block text-sm text-zinc-300">Package</label>
+            <select id="f-package" name="package" class="field">
+              <option value="Not sure yet">Not sure yet</option>
+              <option value="Essential Sky (300–400 stars)">Essential Sky (300–400 stars) · from $549</option>
+              <option value="Signature Galaxy (550–650 stars)">Signature Galaxy (550–650 stars) · from $799</option>
+              <option value="Full Showroom (800–1,000+ stars)">Full Showroom (800–1,000+ stars) · from $1,149</option>
+              <option value="Other interior mod only">Other interior mod only</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-date" class="mb-2 block text-sm text-zinc-300">Preferred date</label>
+            <input id="f-date" name="preferred_date" type="date" class="field [color-scheme:dark]" />
+          </div>
+        </div>
+        <div>
+          <label for="f-build" class="mb-2 block text-sm text-zinc-300">Build summary <span class="text-zinc-500">(auto-filled from the calculator)</span></label>
+          <textarea id="f-build" name="build_summary" rows="3" class="field" placeholder="Use the Build Calculator above, or type what you're after."></textarea>
+        </div>
+        <div>
+          <label for="f-msg" class="mb-2 block text-sm text-zinc-300">Anything else?</label>
+          <textarea id="f-msg" name="message" rows="3" class="field" placeholder="Sunroof? Colour ideas? Constellation?"></textarea>
+        </div>
+
+        <button type="submit" id="quoteSubmit" class="btn-led w-full rounded-full px-6 py-4 font-semibold text-white disabled:opacity-60">Request My Quote</button>
+        <p id="formStatus" class="hidden rounded-xl px-4 py-3 text-sm" role="status"></p>
+        <p class="text-center text-xs text-zinc-500">No spam. We only use your info to reply to this request.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     FAQ ACCORDION
+     ===================================================================== -->
+<section id="faq" class="relative scroll-mt-20 py-24 sm:py-32">
+  <div class="mx-auto max-w-3xl px-5 lg:px-8">
+    <div class="reveal text-center">
+      <p class="text-sm font-semibold uppercase tracking-[.2em] text-violet-300">FAQ</p>
+      <h2 class="mt-3 font-display text-4xl font-bold text-silver sm:text-5xl">Good questions.</h2>
+    </div>
+
+    <div class="mt-12 space-y-4" id="faqList">
+      <div class="faq-item reveal glass rounded-2xl">
+        <button class="faq-q flex w-full items-center justify-between gap-6 p-6 text-left" aria-expanded="false">
+          <span class="font-semibold text-white">How long does an install take?</span>
+          <span class="faq-icon grid h-8 w-8 flex-none place-items-center rounded-full border border-white/15 text-xl text-zinc-300">+</span>
+        </button>
+        <div class="faq-body"><div class="overflow-hidden"><p class="px-6 pb-6 text-zinc-400">Most starlight headliners take 1–2 days. Because we remove the headliner and work on a bench, we usually ask you to drop the car off in the morning and pick it up the next day. Ambient lighting and trim jobs are often same-day.</p></div></div>
+      </div>
+      <div class="faq-item reveal glass rounded-2xl">
+        <button class="faq-q flex w-full items-center justify-between gap-6 p-6 text-left" aria-expanded="false">
+          <span class="font-semibold text-white">Is there a warranty?</span>
+          <span class="faq-icon grid h-8 w-8 flex-none place-items-center rounded-full border border-white/15 text-xl text-zinc-300">+</span>
+        </button>
+        <div class="faq-body"><div class="overflow-hidden"><p class="px-6 pb-6 text-zinc-400">Yes. Every install includes a workmanship warranty on our labour and wiring, and the light engines carry the manufacturer's warranty. If a star goes dark or something isn't right, we fix it. <!-- Edit this to state your exact warranty term, e.g. "1-year". --></p></div></div>
+      </div>
+      <div class="faq-item reveal glass rounded-2xl">
+        <button class="faq-q flex w-full items-center justify-between gap-6 p-6 text-left" aria-expanded="false">
+          <span class="font-semibold text-white">My car has a sunroof / panoramic roof. Can you still do it?</span>
+          <span class="faq-icon grid h-8 w-8 flex-none place-items-center rounded-full border border-white/15 text-xl text-zinc-300">+</span>
+        </button>
+        <div class="faq-body"><div class="overflow-hidden"><p class="px-6 pb-6 text-zinc-400">Usually, yes. We route the fibres around the sunroof frame so the roof still opens and closes normally. Select "Sunroof Routing" in the calculator. Full panoramic glass roofs leave less headliner to work with, so send us a photo and we'll confirm what's possible.</p></div></div>
+      </div>
+      <div class="faq-item reveal glass rounded-2xl">
+        <button class="faq-q flex w-full items-center justify-between gap-6 p-6 text-left" aria-expanded="false">
+          <span class="font-semibold text-white">Will it drain my battery?</span>
+          <span class="faq-icon grid h-8 w-8 flex-none place-items-center rounded-full border border-white/15 text-xl text-zinc-300">+</span>
+        </button>
+        <div class="faq-body"><div class="overflow-hidden"><p class="px-6 pb-6 text-zinc-400">No. LED light engines draw very little power, and we wire them through a dedicated fuse tap on a switched circuit, so the system turns off with the car. Nothing is left drawing power while it's parked.</p></div></div>
+      </div>
+      <div class="faq-item reveal glass rounded-2xl">
+        <button class="faq-q flex w-full items-center justify-between gap-6 p-6 text-left" aria-expanded="false">
+          <span class="font-semibold text-white">Does it affect my airbags or factory warranty?</span>
+          <span class="faq-icon grid h-8 w-8 flex-none place-items-center rounded-full border border-white/15 text-xl text-zinc-300">+</span>
+        </button>
+        <div class="faq-body"><div class="overflow-hidden"><p class="px-6 pb-6 text-zinc-400">We route everything clear of the side-curtain airbags and never cut or splice factory harnesses. That keeps the install safe and easy to reverse.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =====================================================================
+     FOOTER
+     ===================================================================== -->
+<footer class="border-t border-white/5 py-12">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 text-sm text-zinc-500 md:flex-row lg:px-8">
+    <div class="text-center md:text-left">
+      <p class="font-display font-bold tracking-wide text-zinc-200">905 AUTO INTERIORS</p>
+      <p class="mt-1">Based in Brantford • Serving 519 &amp; 905 — Brantford, Hamilton, Burlington, Oakville, Mississauga &amp; the GTA</p>
+    </div>
+    <div class="flex items-center gap-5">
+      <a href="https://instagram.com/905autointeriors" target="_blank" rel="noopener" class="transition hover:text-white">Instagram</a>
+      <a href="sms:+15195550123" class="transition hover:text-white">Text</a>
+      <a href="#quote" class="transition hover:text-white">Quote</a>
+    </div>
+    <p>© <span id="year"></span> 905 Auto Interiors</p>
+  </div>
+</footer>
+
+<!-- Mobile sticky CTA bar -->
+<div id="mobileCta" class="fixed inset-x-3 bottom-3 z-40 grid translate-y-24 grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-obsidian/85 p-2 backdrop-blur-xl transition-transform duration-300 lg:hidden">
+  <a href="sms:+15195550123" class="rounded-xl bg-white/5 py-3 text-center text-sm font-semibold text-white">Text Us</a>
+  <a href="#quote" class="btn-led rounded-xl py-3 text-center text-sm font-semibold text-white">Get a Quote</a>
+</div>
+
+<script>
+/* =========================================================================
+   905 AUTO INTERIORS — site scripts (vanilla JS, no dependencies)
+   ========================================================================= */
+(() => {
+  'use strict';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $  = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const fmt = n => '$' + Math.round(n).toLocaleString('en-CA');
+
+  /* -----------------------------------------------------------------------
+     1. STARLIGHT HEADLINER CANVAS
+        Twinkling stars + occasional shooting stars + mouse parallax & glow.
+     ----------------------------------------------------------------------- */
+  const canvas = $('#starfield');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, DPR = 1, stars = [], shooters = [];
+  const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, px: -999, py: -999, active: false };
+  // Palette: mostly white, some violet/cyan tinted fibres like a real RGBW kit
+  const tints = ['255,255,255', '255,255,255', '255,255,255', '221,214,254', '165,243,252', '196,181,253'];
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    // Star count scales with area, capped for performance on mobile
+    const count = Math.min(650, Math.floor((W * H) / 2600));
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() < 0.85 ? Math.random() * 0.9 + 0.35 : Math.random() * 1.3 + 1.1,
+      depth: Math.random() * 0.9 + 0.1,            // parallax strength
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * 1.6 + 0.4,            // twinkle speed
+      tint: tints[(Math.random() * tints.length) | 0]
+    }));
+  }
+
+  function spawnShooter() {
+    const fromLeft = Math.random() < 0.5;
+    shooters.push({
+      x: fromLeft ? Math.random() * W * 0.6 : W * 0.4 + Math.random() * W * 0.6,
+      y: Math.random() * H * 0.45,
+      vx: (fromLeft ? 1 : -1) * (7 + Math.random() * 5),
+      vy: 2.5 + Math.random() * 2.5,
+      life: 0, max: 55 + Math.random() * 30
+    });
+  }
+
+  let last = 0, nextShooter = 1800;
+  function draw(t) {
+    const dt = Math.min(50, t - last); last = t;
+    // Ease mouse for smooth parallax
+    mouse.x += (mouse.tx - mouse.x) * 0.05;
+    mouse.y += (mouse.ty - mouse.y) * 0.05;
+    const ox = (mouse.x - 0.5) * 40, oy = (mouse.y - 0.5) * 30;
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Cursor glow (like light bleeding through the headliner)
+    if (mouse.active) {
+      const g = ctx.createRadialGradient(mouse.px, mouse.py, 0, mouse.px, mouse.py, 260);
+      g.addColorStop(0, 'rgba(139,92,246,0.20)');
+      g.addColorStop(0.5, 'rgba(34,211,238,0.06)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+
+    // Stars
+    for (const s of stars) {
+      const tw = 0.55 + 0.45 * Math.sin(t * 0.001 * s.speed + s.phase);
+      let x = s.x + ox * s.depth, y = s.y + oy * s.depth;
+      let boost = 0;
+      if (mouse.active) {
+        const d = Math.hypot(x - mouse.px, y - mouse.py);
+        if (d < 160) boost = (1 - d / 160) * 0.9;   // stars near cursor brighten
+      }
+      const a = Math.min(1, tw * (0.35 + s.depth * 0.65) + boost);
+      const r = s.r * (1 + boost * 0.8);
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(${s.tint},${a})`;
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+      if (s.r > 1.1 || boost > 0.3) {               // soft halo on bigger fibres
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(${s.tint},${a * 0.12})`;
+        ctx.arc(x, y, r * 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Shooting stars
+    if (!reduceMotion) {
+      nextShooter -= dt;
+      if (nextShooter <= 0) { spawnShooter(); nextShooter = 2500 + Math.random() * 4500; }
+    }
+    shooters = shooters.filter(sh => sh.life < sh.max);
+    for (const sh of shooters) {
+      sh.life++; sh.x += sh.vx; sh.y += sh.vy;
+      const fade = Math.sin((sh.life / sh.max) * Math.PI);
+      const tailX = sh.x - sh.vx * 14, tailY = sh.y - sh.vy * 14;
+      const grad = ctx.createLinearGradient(sh.x, sh.y, tailX, tailY);
+      grad.addColorStop(0, `rgba(255,255,255,${0.95 * fade})`);
+      grad.addColorStop(0.3, `rgba(196,181,253,${0.5 * fade})`);
+      grad.addColorStop(1, 'rgba(34,211,238,0)');
+      ctx.strokeStyle = grad; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(sh.x, sh.y); ctx.lineTo(tailX, tailY); ctx.stroke();
+    }
+
+    if (heroVisible) requestAnimationFrame(draw);
+    else running = false;
+  }
+
+  // Only animate while the hero is on screen (saves battery)
+  let heroVisible = true, running = false;
+  function start() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(draw); } }
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; if (heroVisible) start(); }).observe(canvas);
+
+  const hero = canvas.parentElement;
+  hero.addEventListener('pointermove', e => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.px = e.clientX - rect.left; mouse.py = e.clientY - rect.top;
+    mouse.tx = mouse.px / W; mouse.ty = mouse.py / H; mouse.active = true;
+  });
+  hero.addEventListener('pointerleave', () => { mouse.active = false; mouse.tx = 0.5; mouse.ty = 0.5; });
+  // Gentle tilt parallax on phones
+  window.addEventListener('deviceorientation', e => {
+    if (e.gamma == null) return;
+    mouse.tx = 0.5 + Math.max(-30, Math.min(30, e.gamma)) / 60;
+    mouse.ty = 0.5 + Math.max(-30, Math.min(30, (e.beta || 45) - 45)) / 60;
+  });
+
+  let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(resize, 150); });
+  resize(); start();
+
+  /* -----------------------------------------------------------------------
+     2. NAV: blur on scroll, mobile menu, mobile CTA bar
+     ----------------------------------------------------------------------- */
+  const nav = $('#nav'), menuBtn = $('#menuBtn'), menu = $('#mobileMenu'), mobileCta = $('#mobileCta');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+    const showCta = window.scrollY > window.innerHeight * 0.8 && !isInView($('#quote'));
+    mobileCta.style.transform = showCta ? 'translateY(0)' : '';
+  };
+  const isInView = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const setMenu = open => {
+    menu.classList.toggle('hidden', !open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    $('#menuIcon').innerHTML = open
+      ? '<path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/>'
+      : '<path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>';
+    if (open) nav.classList.add('scrolled'); else onScroll();
+  };
+  menuBtn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+  $$('#mobileMenu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  /* -----------------------------------------------------------------------
+     3. SCROLL REVEAL (IntersectionObserver)
+     ----------------------------------------------------------------------- */
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  $$('.reveal').forEach(el => revealObs.observe(el));
+
+  /* -----------------------------------------------------------------------
+     4. BUILD CALCULATOR
+        Low  = tier base + vehicle surcharge + add-ons
+        High = Low + ~12% buffer for vehicle-specific trim/fitment (rounded to $25)
+        To change prices: edit data-base / data-add / data-price in the HTML.
+     ----------------------------------------------------------------------- */
+  const calcForm = $('#calcForm'), estRange = $('#estRange'), estBreakdown = $('#estBreakdown');
+  const RANGE_BUFFER = 0.12;
+  let currentBuild = null;
+
+  function calc() {
+    const v = $('input[name=vehicle]:checked', calcForm);
+    const tier = $('input[name=tier]:checked', calcForm);
+    const addons = $$('input[name=addon]:checked', calcForm);
+    const base = +tier.dataset.base, vAdd = +v.dataset.add;
+    const addSum = addons.reduce((s, a) => s + +a.dataset.price, 0);
+    const low = base + vAdd + addSum;
+    const high = Math.ceil((low * (1 + RANGE_BUFFER)) / 25) * 25;
+
+    estRange.textContent = `${fmt(low)} – ${fmt(high)}`;
+    estRange.classList.remove('tick'); void estRange.offsetWidth; estRange.classList.add('tick');
+
+    const rows = [[tier.value, base], [v.value, vAdd], ...addons.map(a => [a.value, +a.dataset.price])];
+    estBreakdown.innerHTML = rows.map(([n, p]) =>
+      `<li class="flex justify-between gap-4"><span>${n}</span><span class="text-white">${p ? '+' + fmt(p) : 'Included'}</span></li>`
+    ).join('');
+
+    currentBuild = { vehicle: v.value, tier: tier.value, addons: addons.map(a => a.value), low, high };
+  }
+  calcForm.addEventListener('change', calc);
+  calc();
+
+  // Package card buttons pre-select the tier and jump to the calculator
+  $$('[data-pick-tier]').forEach(btn => btn.addEventListener('click', () => {
+    $(`#t-${btn.dataset.pickTier}`).checked = true; calc();
+    $('#calculator').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+  }));
+
+  // Send calculator selections into the quote form
+  $('#sendToQuote').addEventListener('click', () => {
+    const b = currentBuild;
+    $('#f-package').value = b.tier;
+    $('#f-build').value =
+      `Vehicle type: ${b.vehicle}\nPackage: ${b.tier}\nAdd-ons: ${b.addons.length ? b.addons.join(', ') : 'None'}\nWebsite estimate: ${fmt(b.low)} – ${fmt(b.high)} CAD`;
+    $('#quote').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    setTimeout(() => $('#f-name').focus({ preventScroll: true }), 700);
+    const fb = $('#f-build'); fb.style.boxShadow = '0 0 0 4px rgba(34,211,238,.35)';
+    setTimeout(() => fb.style.boxShadow = '', 1800);
+  });
+
+  /* -----------------------------------------------------------------------
+     5. BEFORE / AFTER SLIDER (range input drives a CSS variable)
+     ----------------------------------------------------------------------- */
+  const ba = $('#baSlider'), baRange = $('#baRange');
+  const setPos = v => ba.style.setProperty('--pos', v + '%');
+  baRange.addEventListener('input', e => setPos(e.target.value));
+  setPos(baRange.value);
+
+  /* -----------------------------------------------------------------------
+     6. GALLERY FILTERS
+     ----------------------------------------------------------------------- */
+  const filterBtns = $$('.filter-btn');
+  const paintFilters = active => filterBtns.forEach(b => {
+    const on = b.dataset.filter === active;
+    b.setAttribute('aria-pressed', on);
+    b.classList.toggle('bg-white', on); b.classList.toggle('text-zinc-900', on); b.classList.toggle('font-semibold', on);
+    b.classList.toggle('text-zinc-300', !on);
+  });
+  filterBtns.forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.filter; paintFilters(f);
+    $$('#gallery .g-item').forEach(item => item.classList.toggle('hide', f !== 'all' && item.dataset.cat !== f));
+  }));
+  paintFilters('all');
+
+  /* -----------------------------------------------------------------------
+     7. FAQ ACCORDION (one open at a time)
+     ----------------------------------------------------------------------- */
+  $$('.faq-q').forEach(q => q.addEventListener('click', () => {
+    const item = q.closest('.faq-item'), open = !item.classList.contains('open');
+    $$('.faq-item.open').forEach(i => { i.classList.remove('open'); $('.faq-q', i).setAttribute('aria-expanded', 'false'); });
+    if (open) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
+  }));
+
+  /* -----------------------------------------------------------------------
+     8. QUOTE FORM — AJAX submit to Web3Forms or Formspree (no page reload)
+     ----------------------------------------------------------------------- */
+  const form = $('#quoteForm'), statusEl = $('#formStatus'), submitBtn = $('#quoteSubmit');
+  const showStatus = (msg, ok) => {
+    statusEl.textContent = msg;
+    statusEl.className = 'rounded-xl px-4 py-3 text-sm ' + (ok
+      ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30'
+      : 'bg-rose-500/10 text-rose-300 border border-rose-500/30');
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    // Simple validation with friendly messages
+    const missing = $$('[required]', form).filter(f => !f.value.trim());
+    if (missing.length) { showStatus('Please fill in your name, phone, email and vehicle.', false); missing[0].focus(); return; }
+    if (!$('#f-email').checkValidity()) { showStatus('That email address doesn’t look right.', false); $('#f-email').focus(); return; }
+
+    const key = form.querySelector('[name=access_key]');
+    if (key && key.value === 'YOUR_ACCESS_KEY_HERE') {
+      showStatus('Form not connected yet: add your Web3Forms access key (see comment in index.html). Meanwhile, text us for a quote!', false);
+      return;
+    }
+
+    submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)            // works for both Web3Forms and Formspree
+      });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      showStatus('Thanks! Your request is in. We’ll text or email you shortly with your quote.', true);
+    } catch (err) {
+      showStatus('Something went wrong sending the form. Please text us instead and we’ll get right back to you.', false);
+    } finally {
+      submitBtn.disabled = false; submitBtn.textContent = 'Request My Quote';
+    }
+  });
+
+  // Don't allow booking dates in the past
+  $('#f-date').min = new Date().toISOString().split('T')[0];
+  $('#year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
